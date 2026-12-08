@@ -1,18 +1,10 @@
-import random
-import string
+from flask import Flask
 
-def generate_password(length):
-    characters = string.ascii_letters + string.digits + string.punctuation
-    password = ''.join(random.choice(characters) for _ in range(length))
-    return password
+app = Flask(__name__)
 
-print("===== PASSWORD GENERATOR =====")
+@app.route("/")
+def home():
+    return "Hello!"
 
-length = int(input("Enter password length: "))
-
-if length >= 4:
-    password = generate_password(length)
-    print("Your generated password:", password)
-else:
-    print("Password length must be at least 4.")
-    print("hello world!!")
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=80)
